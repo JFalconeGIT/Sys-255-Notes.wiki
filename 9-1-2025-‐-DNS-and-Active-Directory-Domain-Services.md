@@ -1,7 +1,3 @@
-**# Microsoft AD**
-
-***
-
 **## AD Core Services**
 * Active directory Domain Services (AD DS) 
 * DNS (if DNS is not available, Microsoft will install it during set up).
