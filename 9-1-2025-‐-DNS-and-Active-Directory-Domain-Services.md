@@ -1,19 +1,19 @@
-**##AD Core Services**
+**AD Core Services**
 * Active directory Domain Services (AD DS) 
 * DNS (if DNS is not available, Microsoft will install it during set up).
 
 ***
 
-**##DNS**
+**DNS**
 
 DNS is everywhere, so best spend cycles digging into it. 
 DNS connects IPs to a network or specific name. 
 
-**###Domain is a singular concept. **
+**Domain is a singular concept. **
 
 ***
 
-**##DNS - Record Types:**
+**DNS - Record Types:**
 
 1. A - Address Record used to resolve a **name **to an **IPv4 address** (the most common record). 
 2. CNAME - Canonical Name Record used to **alias** one name to another. 
