@@ -15,7 +15,7 @@ DNS connects IPs to a network or specific name.
 
 **DNS - Record Types:**
 
-1. A - Address Record used to resolve a **name **to an **IPv4 address** (the most common record). 
+1. A - Address Record used to resolve a **name** to an **IPv4 address** (the most common record). 
 2. CNAME - Canonical Name Record used to **alias** one name to another. 
 3. AAAA - Address Record used to **resolve** a **name** to an **IPv6 address**.
 4. PTS - Pointer Record used to **resolve** IPv4 address to a name (inverse query).
