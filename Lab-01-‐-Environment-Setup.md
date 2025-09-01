@@ -47,3 +47,14 @@ Next is to use commands to identify the hostname, user, and ip configuration.
 
 <img width="813" height="629" alt="Screenshot 2025-08-27 at 2 31 52 PM" src="https://github.com/user-attachments/assets/5705d7d9-4d49-4b38-abbe-a3dadf4abb4f" />
 
+Next use google to navigate to champlain.edu
+
+<img width="954" height="683" alt="Screenshot 2025-09-01 at 12 48 57 AM" src="https://github.com/user-attachments/assets/6d1306ef-65cb-45f0-89bd-5519ce2dcfe4" />
+
+I had some issues with this and will need to address and fix this in class. 
+
+<img width="439" height="167" alt="Screenshot 2025-09-01 at 12 53 14 AM" src="https://github.com/user-attachments/assets/05f56e46-d32f-4231-b0c4-b282b87a0b80" />
+ 
+I am also having issues with the tracert command 
+
+There were many things that this lab taught me. The first thing being how to truly link local links through a firewall and a workstation. I also learned a different way to add admin users on Windows. 
