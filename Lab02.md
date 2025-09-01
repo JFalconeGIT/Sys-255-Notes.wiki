@@ -1,2 +1,2 @@
-**# Lab02 DNS #**
+# Lab02 DNS #
 
