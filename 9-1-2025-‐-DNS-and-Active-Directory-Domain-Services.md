@@ -5,6 +5,7 @@
 ***
 
 **##DNS**
+
 DNS is everywhere, so best spend cycles digging into it. 
 DNS connects IPs to a network or specific name. 
 
