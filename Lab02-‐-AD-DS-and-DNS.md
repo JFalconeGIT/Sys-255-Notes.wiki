@@ -159,4 +159,4 @@ Since we already renamed the wks01 machine we don't have to change the actual na
 
 If done right you will get a prompt for an admin password. Use the one you just created on AD01. This login should allow you to successfully join the named domain from earlier. It will also prompt you to **restart wks01**. 
 
-[Deliverables](https://docs.google.com/document/d/19odLElw_HOoPiHT2bmbfx4dirqCmf6QeAFQ4XeQyhPg/edit?tab=t.0)
+## [Deliverables](https://docs.google.com/document/d/19odLElw_HOoPiHT2bmbfx4dirqCmf6QeAFQ4XeQyhPg/edit?tab=t.0)
