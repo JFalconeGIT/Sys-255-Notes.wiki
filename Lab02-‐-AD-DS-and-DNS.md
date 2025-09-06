@@ -160,3 +160,7 @@ Since we already renamed the wks01 machine we don't have to change the actual na
 If done right you will get a prompt for an admin password. Use the one you just created on AD01. This login should allow you to successfully join the named domain from earlier. It will also prompt you to **restart wks01**. 
 
 ## [Deliverables](https://docs.google.com/document/d/19odLElw_HOoPiHT2bmbfx4dirqCmf6QeAFQ4XeQyhPg/edit?tab=t.0)
+
+## Tech journal
+
+I learned how to properly add users to a domain group, and how to create new users and admins on a domain. I also had trouble with logging in to the domain as a user, so I changed the username and it fixed it. I also learned server manager and how to navigate Windows Server Manager specifically. 
