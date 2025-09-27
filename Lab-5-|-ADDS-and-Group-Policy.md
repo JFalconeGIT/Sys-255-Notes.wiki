@@ -171,3 +171,28 @@ Sign out of WKS01, and provide a screenshot showing the changes to the login scr
 
 Create a detailed plan of how to prepare for next week’s assessment. This plan should include a Current Network Diagram (example tool: https://app.diagrams.net) containing at least devices, hostnames, IPs, services, and “cabling”.
 
+Firewall:
+fw01-jayden
+Network adapters to LAN and WAN configured using em0 and em1
+pfSense opensource firewall services: acts as gateway, upstream DNS, and firewall
+LAN: 10.0.5.2/24
+WAN: 10.0.17.103/24
+
+Active Directory:
+ad01-jayden
+Network adapter to the LAN
+A workstation configured with Server Manager to provide Active Directory and DNS services.
+10.0.5.5/24
+
+DHCP:
+dhcp01-jayden
+Network adapter to the LAN
+Linux CentOS - only a CLI, no browser
+Remote access via SSH or PuTTY
+Provides dynamic IP addressing to clients
+
+Workstation:
+wks01-jayden
+Access pfSense via browser for configurations
+Network adapter to the LAN
+Client of the DHCP (needs static IP before that)
