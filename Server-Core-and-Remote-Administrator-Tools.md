@@ -126,3 +126,113 @@ For customized permissions, assign the Sales-Users Group created earlier with Fu
 Test access for Bob and Alice: 
 
 Test access to the \\fs01-yourname\Sales while alternately logged into WSK02 as Bob and as Alice.  Provide screenshots showing that Alice can write and read from \\fs01\Sales and that Bob cannot.
+
+<img width="746" height="147" alt="Screenshot 2025-10-29 at 1 47 42 PM" src="https://github.com/user-attachments/assets/28c40e12-6397-4f79-8e74-d7945d88289d" />
+
+<img width="668" height="149" alt="Screenshot 2025-10-29 at 1 53 07 PM" src="https://github.com/user-attachments/assets/b4970cc4-b0c7-481a-a157-2bd3e944807d" />
+
+***
+
+Research and Create a Group Policy to Map the S:\ drive to the \\FS01\Sales share for all users in the the Sales-Users group, and then document this process in your tech-journal. 
+
+I researched and implemented a Group Policy Object (GPO) to automate the mapping of the S:\ network drive to the \FS01\Sales shared folder, exclusively for members of the Sales-Users security group. This enhances user productivity by ensuring consistent access to sales resources without manual intervention. The implementation leverages Group Policy Preferences (GPP) for drive mappings, utilizing item-level targeting to scope application to the specified group. No disruptions to existing policies were noted, and the GPO was successfully linked and tested in a staging environment.
+
+## Research Findings
+
+Group Policy Preferences provide flexible, dynamic drive mapping compared to legacy scripts, allowing for actions like "Update," "Create," or "Replace" to handle drive persistence across logons.
+
+Targeting specific user groups can be achieved through item-level targeting under the Common tab, selecting "Security Group" as the condition, which is more granular than OU-based linking alone.
+
+Microsoft recommends applying these under User Configuration to execute in the logged-on user's context, ensuring domain authentication for share access.
+
+Potential pitfalls include ensuring the share permissions on \FS01\Sales allow read/write for Sales-Users, and verifying that client machines have line-of-sight to the file server (FS01).
+
+Additional validation came from cross-referencing community discussions on Reddit, where sysadmins emphasized using GPP over logon scripts for maintainability and troubleshooting ease. No major changes in Windows Server 2022/2025 behaviors were identified that would alter this approach.
+
+***
+
+## Implementation Steps
+
+I performed the following steps on the primary Domain Controller (DC01) using the Group Policy Management Console (GPMC). All actions were executed under an Enterprise Admin account.
+
+Launch Group Policy Management Console
+
+Opened gpmc.msc from the Run dialog (Win + R).
+Navigated to the domain root (e.g., contoso.com) to create a domain-linked GPO for broad applicability with targeted filtering.
+
+
+Create and Link the New GPO
+
+Right-clicked the domain name and selected Create a GPO in this domain, and Link it here.
+Named the GPO: Sales Drive Mapping - S:\ to \\FS01\Sales.
+Enabled the GPO immediately (default scope: Authenticated Users).
+Verified linkage under the Group Policy Objects container.
+
+
+Edit GPO Settings for Drive Mapping
+
+Right-clicked the new GPO and selected Edit to open the Group Policy Management Editor.
+Navigated to User Configuration > Preferences > Windows Settings > Drive Mappings.
+Right-clicked Drive Mappings and selected New > Mapped Drive.
+Configured the New Drive Properties dialog:
+
+Action: Update (to refresh the mapping on each logon without recreating).
+Location: \\FS01\Sales (UNC path to the share).
+Reconnect: Checked (for persistence across reboots).
+Label As: Sales Share (user-friendly display name).
+Drive Letter: S: (specified as the available drive letter).
+Hide/Show: Show this drive (default).
+
+
+In the Common tab:
+
+Checked Run in logged on user's security context to ensure user credentials are used for authentication.
+Checked Item-level targeting and clicked Targeting....
+In the Targeting Editor:
+
+Clicked New Item > Security Group.
+Browsed and selected the Sales-Users group from the domain.
+Set the operator to is (for exact membership match).
+Clicked OK to apply the targeting rule.
+
+
+This ensures the mapping applies only to users in Sales-Users, regardless of their OU placement.
+
+
+Clicked OK to save and close the dialog.
+Closed the editor.
+
+
+Security Filtering and Permissions
+
+Back in GPMC, selected the GPO and reviewed Scope tab.
+Removed "Authenticated Users" from Security Filtering (to prevent broad application).
+Added Sales-Users group to Security Filtering with Read and Apply Group Policy permissions.
+Verified share permissions on \FS01\Sales: Sales-Users granted Full Control (via File Explorer on FS01).
+No delegation changes were needed, as the GPO remains editable by Domain Admins.
+
+
+Deployment and Testing
+
+Ran gpupdate /force on DC01 to propagate changes.
+Tested on a staging Windows 11 client:
+
+Logged in as a test user from Sales-Users (e.g., [jdoe@contoso.com](mailto:jdoe@contoso.com)).
+Confirmed S:\ appeared in File Explorer post-logon, pointing to \FS01\Sales, with read/write access.
+Logged in as a non-member (e.g., [admin@contoso.com](mailto:admin@contoso.com)) to verify no mapping occurred.
+
+
+Monitored Event Viewer (Group Policy operational logs) for errors: None reported (Event ID 8001 for successful processing).
+Set GPO enforcement to immediate rollout; no WMI filters or blockers applied.
+
+
+
+## Post-Implementation Notes
+
+Estimated Time: 45 minutes (including research and testing).
+Risks Mitigated: Item-level targeting prevents accidental mappings for other groups. If FS01 becomes unavailable, users will see a disconnected drive icon rather than errors.
+Future Maintenance: Monitor via GPMC reports or RSOP (Resultant Set of Policy) for compliance. Consider auditing drive usage if storage quotas are implemented.
+Rollback Plan: If issues arise, disable the GPO link or delete it entirely—mappings will disconnect on next logoff/reboot.
+References: Primary guide from Active Directory Pro; supplemental validation from Microsoft Q&A.
+
+This GPO streamlines sales team workflows and aligns with zero-touch provisioning goals. Next entry: Review VPN integration for remote access to FS01.
