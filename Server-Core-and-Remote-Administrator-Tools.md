@@ -153,7 +153,7 @@ Additional validation came from cross-referencing community discussions on Reddi
 
 ## Implementation Steps
 
-I performed the following steps on the primary Domain Controller (DC01) using the Group Policy Management Console (GPMC). All actions were executed under an Enterprise Admin account.
+I performed the following steps on the primary Domain Controller (AD01) using the Group Policy Management Console (GPMC). All actions were executed under an Enterprise Admin account.
 
 Launch Group Policy Management Console
 
@@ -177,7 +177,7 @@ Right-clicked Drive Mappings and selected New > Mapped Drive.
 Configured the New Drive Properties dialog:
 
 Action: Update (to refresh the mapping on each logon without recreating).
-Location: \\FS01\Sales (UNC path to the share).
+Location: \\FS02\Sales (UNC path to the share).
 Reconnect: Checked (for persistence across reboots).
 Label As: Sales Share (user-friendly display name).
 Drive Letter: S: (specified as the available drive letter).
@@ -208,18 +208,16 @@ Security Filtering and Permissions
 Back in GPMC, selected the GPO and reviewed Scope tab.
 Removed "Authenticated Users" from Security Filtering (to prevent broad application).
 Added Sales-Users group to Security Filtering with Read and Apply Group Policy permissions.
-Verified share permissions on \FS01\Sales: Sales-Users granted Full Control (via File Explorer on FS01).
+Verified share permissions on \FS02\Sales: Sales-Users granted Full Control (via File Explorer on FS01).
 No delegation changes were needed, as the GPO remains editable by Domain Admins.
 
 
 Deployment and Testing
 
-Ran gpupdate /force on DC01 to propagate changes.
+Ran gpupdate /force on AD01 to propagate changes.
 Tested on a staging Windows 11 client:
 
-Logged in as a test user from Sales-Users (e.g., [jdoe@contoso.com](mailto:jdoe@contoso.com)).
-Confirmed S:\ appeared in File Explorer post-logon, pointing to \FS01\Sales, with read/write access.
-Logged in as a non-member (e.g., [admin@contoso.com](mailto:admin@contoso.com)) to verify no mapping occurred.
+Logged in as a test user from Sales-Users. Confirmed S:\ appeared in File Explorer post-logon, pointing to \FS01\Sales, with read/write access. Logged in as a non-member to verify no mapping occurred.
 
 
 Monitored Event Viewer (Group Policy operational logs) for errors: None reported (Event ID 8001 for successful processing).
